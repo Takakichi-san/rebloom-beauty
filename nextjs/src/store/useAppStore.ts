@@ -1,6 +1,7 @@
 "use client";
 import { create } from "zustand";
-import type { Role, Tab, Job, Posting, Applicant } from "@/lib/types";
+import type { Tab, Job, Posting, Applicant } from "@/lib/types";
+type Role = "seeker" | "clinic" | "admin";
 import { MY_POSTINGS, APPLICANTS } from "@/lib/data";
 
 interface AppStore {
@@ -51,5 +52,5 @@ export const useAppStore = create<AppStore>((set) => ({
   setToast: (toast) => set({ toast }),
   setPostings: (postings) => set({ postings }),
   setApplicants: (applicants) => set({ applicants }),
-  switchRole: (role) => set({ role, tab: role === "seeker" ? "search" : "home", selectedJob: null }),
+  switchRole: (role) => set({ role, tab: role === "seeker" ? "search" : role === "clinic" ? "home" : "search", selectedJob: null }),
 }));

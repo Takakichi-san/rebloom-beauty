@@ -43,14 +43,14 @@ export function Header() {
         </nav>
         <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 14 }}>
           <div style={{ display: "flex", background: "var(--surface-2)", borderRadius: 999, padding: 4, gap: 2 }}>
-            {(["seeker", "clinic"] as const).map((r) => (
+            {(["seeker", "clinic", "admin"] as const).map((r) => (
               <button key={r} onClick={() => switchRole(r)} style={{
                 border: "none", cursor: "pointer", padding: "7px 15px", borderRadius: 999,
                 fontSize: 13, fontWeight: 600, fontFamily: "var(--sans)", whiteSpace: "nowrap",
                 background: role === r ? "var(--surface)" : "transparent",
                 color: role === r ? "var(--ink)" : "var(--muted)",
                 boxShadow: role === r ? "0 1px 4px rgba(40,20,30,.12)" : "none",
-              }}>{r === "seeker" ? "求職者" : "クリニック"}</button>
+              }}>{r === "seeker" ? "求職者" : r === "clinic" ? "クリニック" : "運営"}</button>
             ))}
           </div>
           <button style={{ border: "none", background: "transparent", cursor: "pointer", position: "relative", color: "var(--ink-2)", padding: 4 }}>

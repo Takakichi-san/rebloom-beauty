@@ -8,11 +8,17 @@ import { ClinicHome } from "@/components/clinic/ClinicHome";
 import { PostingsScreen } from "@/components/clinic/PostingsScreen";
 import { ApplicantsScreen } from "@/components/clinic/ApplicantsScreen";
 import { CompanyScreen } from "@/components/clinic/CompanyScreen";
+import { AdminConsole } from "@/components/admin/AdminConsole";
 import { useAppStore } from "@/store/useAppStore";
 import { JOBS, postingToJob } from "@/lib/data";
 
 export default function Home() {
   const { role, tab, selectedJob, postings, toast } = useAppStore();
+
+  // 運営コンソールは全画面レイアウト
+  if (role === "admin") {
+    return <AdminConsole />;
+  }
 
   const livePostings = postings.filter(p => p.status === "公開中").map(postingToJob);
   const mergedJobs = [...livePostings, ...JOBS.filter(j => j.clinic !== "lumiere")];
