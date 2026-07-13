@@ -1,0 +1,39 @@
+# Supabase ローカル開発設定(supabase CLI 用)
+project_id = "rebloom-beauty"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "storage", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 15
+
+[studio]
+enabled = true
+port = 54323
+
+[inbucket]
+# ローカルのメール受信ボックス(確認メール・magiclink を確認できる)
+enabled = true
+port = 54324
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/auth/callback"]
+jwt_expiry = 3600
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+# ローカル開発ではメール確認をオフにすると試しやすい(本番は true 推奨)
+enable_confirmations = false
+
+[storage]
+enabled = true
+file_size_limit = "10MiB"
